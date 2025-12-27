@@ -1,0 +1,1950 @@
+<!doctype html>
+<html lang="th" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>วังวนโชคลาภเซียนน้อย</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700;800&amp;display=swap" rel="stylesheet">
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+    }
+    * {
+      font-family: 'Sarabun', sans-serif;
+    }
+    .dragon-pattern {
+      background: linear-gradient(135deg, #991B1B 0%, #B91C1C 50%, #DC2626 100%);
+      position: relative;
+    }
+    .dragon-pattern::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-image: 
+        radial-gradient(circle at 20% 30%, rgba(255,255,255,0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(255,255,255,0.08) 0%, transparent 50%);
+      pointer-events: none;
+    }
+    .card-elegant {
+      background: rgba(255, 255, 255, 0.98);
+      border-radius: 20px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #DC2626 0%, #B91C1C 100%);
+      transition: all 0.3s ease;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(220, 38, 38, 0.4);
+    }
+    .btn-primary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .btn-secondary {
+      background: white;
+      border: 2px solid #DC2626;
+      color: #DC2626;
+      transition: all 0.3s ease;
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: #FEE2E2;
+    }
+    .btn-danger {
+      background: white;
+      border: 2px solid #DC2626;
+      color: #DC2626;
+      transition: all 0.3s ease;
+    }
+    .btn-danger:hover:not(:disabled) {
+      background: #DC2626;
+      color: white;
+    }
+    .btn-danger-confirm {
+      background: #DC2626;
+      color: white;
+      border: 2px solid #991B1B;
+    }
+    .tab-button {
+      transition: all 0.3s ease;
+    }
+    .tab-active {
+      background: linear-gradient(135deg, #DC2626 0%, #B91C1C 100%);
+      color: white;
+      box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3);
+    }
+    .tier-card {
+      border: 2px solid #FCA5A5;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+    .tier-card:hover {
+      border-color: #DC2626;
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(220, 38, 38, 0.2);
+    }
+    .tier-active {
+      border-color: #DC2626;
+      background: #FEE2E2;
+      box-shadow: 0 8px 24px rgba(220, 38, 38, 0.3);
+    }
+    .input-elegant {
+      border: 2px solid #FCA5A5;
+      border-radius: 12px;
+      padding: 12px 16px;
+      transition: all 0.3s ease;
+    }
+    .input-elegant:focus {
+      outline: none;
+      border-color: #DC2626;
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+    }
+    .scroll-elegant {
+      scrollbar-width: thin;
+      scrollbar-color: #DC2626 #FEE2E2;
+    }
+    .scroll-elegant::-webkit-scrollbar {
+      width: 8px;
+    }
+    .scroll-elegant::-webkit-scrollbar-track {
+      background: #FEE2E2;
+      border-radius: 10px;
+    }
+    .scroll-elegant::-webkit-scrollbar-thumb {
+      background: #DC2626;
+      border-radius: 10px;
+    }
+    .loading-spinner {
+      border: 3px solid #FEE2E2;
+      border-top: 3px solid #DC2626;
+      border-radius: 50%;
+      width: 24px;
+      height: 24px;
+      animation: spin 1s linear infinite;
+    }
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    .fade-in {
+      animation: fadeIn 0.5s ease-in;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .toast {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 1000;
+      animation: slideIn 0.3s ease-out;
+    }
+    @keyframes slideIn {
+      from { transform: translateX(400px); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+    .mystery-box {
+      width: 200px;
+      height: 200px;
+      margin: 0 auto;
+      perspective: 1000px;
+      position: relative;
+    }
+    .box-container {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.8s ease-in-out;
+    }
+    .box-container.open {
+      transform: rotateY(180deg);
+    }
+    .box-front, .box-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+    .box-front {
+      background: linear-gradient(135deg, #DC2626 0%, #991B1B 100%);
+    }
+    .box-back {
+      background: linear-gradient(135deg, #FCD34D 0%, #F59E0B 100%);
+      transform: rotateY(180deg);
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+    .bounce {
+      animation: bounce 0.6s ease-in-out;
+    }
+    .wheel-container {
+      position: relative;
+      width: 100%;
+      max-width: 400px;
+      margin: 0 auto;
+    }
+    .wheel {
+      width: 100%;
+      height: auto;
+      transition: transform 3s cubic-bezier(0.25, 0.1, 0.25, 1);
+    }
+    @keyframes spin-wheel {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(var(--spin-degrees)); }
+    }
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      padding: 20px;
+      animation: fadeIn 0.3s ease-out;
+    }
+    .modal-content {
+      background: white;
+      border-radius: 20px;
+      max-width: 600px;
+      width: 100%;
+      max-height: 90%;
+      overflow-y: auto;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+ </head>
+ <body class="w-full h-full">
+  <div id="app" class="w-full h-full dragon-pattern overflow-auto"><!-- Header -->
+   <header class="w-full bg-white bg-opacity-95 shadow-lg sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 py-4">
+     <div class="flex items-center justify-between">
+      <div class="flex items-center gap-3">
+       <div class="text-4xl">
+        🐉
+       </div>
+       <div>
+        <h1 id="site-title" class="text-2xl font-bold text-red-700">วังวนโชคลาภเซียนน้อย</h1>
+        <p id="welcome-message" class="text-sm text-gray-600">ยินดีต้อนรับสู่วังวนแห่งโชคลาภ</p>
+       </div>
+      </div>
+      <div class="flex items-center gap-3">
+       <div id="user-badge" class="hidden px-4 py-2 bg-red-100 rounded-full"><span class="text-sm font-semibold text-red-700"></span>
+       </div><button id="logout-btn" class="hidden btn-secondary px-4 py-2 rounded-full font-semibold text-sm"> ออกจากระบบ </button>
+      </div>
+     </div>
+    </div>
+   </header><!-- Main Content -->
+   <main class="w-full max-w-7xl mx-auto px-4 py-8"><!-- Login Screen -->
+    <div id="login-screen" class="fade-in">
+     <div class="max-w-md mx-auto card-elegant p-8">
+      <div class="text-center mb-6">
+       <div class="text-6xl mb-4">
+        🏮
+       </div>
+       <h2 class="text-2xl font-bold text-red-700 mb-2">เข้าสู่วังวนโชคลาภ</h2>
+       <p class="text-gray-600">เลือกประเภทการเข้าสู่ระบบ</p>
+      </div><!-- Tab Selection -->
+      <div class="flex gap-2 mb-6"><button id="tab-member" class="tab-button tab-active flex-1 py-3 rounded-xl font-semibold"> 👤 สมาชิก </button> <button id="tab-master" class="tab-button flex-1 py-3 rounded-xl font-semibold bg-gray-100 text-gray-700"> 🧙‍♂️ มาส </button>
+      </div><!-- Member Login/Register Form -->
+      <div id="member-forms"><!-- Login Form -->
+       <form id="member-login-form" class="space-y-4">
+        <div><label for="member-login-name" class="block text-sm font-semibold text-gray-700 mb-2">ชื่อผู้ใช้</label> <input type="text" id="member-login-name" class="input-elegant w-full" placeholder="กรอกชื่อผู้ใช้" required>
+        </div>
+        <div><label for="member-login-password" class="block text-sm font-semibold text-gray-700 mb-2">รหัสผ่าน</label> <input type="password" id="member-login-password" class="input-elegant w-full" placeholder="กรอกรหัสผ่าน" required>
+        </div><button type="submit" class="btn-primary w-full py-3 rounded-xl text-white font-bold"> เข้าสู่ระบบ </button>
+        <div id="member-login-msg" class="text-sm text-center min-h-[20px]"></div>
+       </form>
+       <div class="text-center my-4"><button id="show-register-btn" class="text-red-600 hover:text-red-700 font-semibold text-sm"> ยังไม่มีบัญชี? ขอสมัครสมาชิก → </button>
+       </div><!-- Register Form -->
+       <form id="member-register-form" class="space-y-4 hidden">
+        <div class="bg-red-50 p-4 rounded-xl mb-4">
+         <p class="text-sm text-gray-700 text-center">📝 กรอกชื่อที่มาสส่งให้<br>
+          รอมาสอนุมัติและตั้งยูสเซอร์</p>
+        </div>
+        <div><label for="register-name" class="block text-sm font-semibold text-gray-700 mb-2">ชื่อที่มาสส่งให้</label> <input type="text" id="register-name" class="input-elegant w-full" placeholder="กรอกชื่อที่มาสส่งให้" required>
+         <p class="text-xs text-gray-500 mt-1">* กรุณากรอกชื่อที่ได้รับจากมาสเท่านั้น</p>
+        </div><button type="submit" class="btn-primary w-full py-3 rounded-xl text-white font-bold"> ส่งคำขอสมัครสมาชิก </button>
+        <div id="member-register-msg" class="text-sm text-center min-h-[20px]"></div><button type="button" id="back-to-login-btn" class="btn-secondary w-full py-2 rounded-xl font-semibold"> ← กลับไปเข้าสู่ระบบ </button>
+       </form>
+      </div><!-- Master Login Form -->
+      <form id="master-login-form" class="space-y-4 hidden">
+       <div><label for="master-name" class="block text-sm font-semibold text-gray-700 mb-2">ชื่อมาส</label> <input type="text" id="master-name" class="input-elegant w-full" placeholder="ชื่อของมาส" required>
+       </div>
+       <div><label for="master-password" class="block text-sm font-semibold text-gray-700 mb-2">รหัสผ่าน</label> <input type="password" id="master-password" class="input-elegant w-full" placeholder="รหัสผ่านของมาส" required>
+       </div>
+       <div><label for="master-secret" class="block text-sm font-semibold text-gray-700 mb-2">รหัสผ่านลับยืนยันตัวตน</label> <input type="password" id="master-secret" class="input-elegant w-full" placeholder="รหัสลับ (ไม่แสดงให้ใครเห็น)" required>
+        <p class="text-xs text-gray-500 mt-1">* รหัสลับนี้ใช้ยืนยันตัวตนมาสเท่านั้น</p>
+       </div><button type="submit" class="btn-primary w-full py-3 rounded-xl text-white font-bold"> เข้าสู่ระบบมาส </button>
+       <div id="master-login-msg" class="text-sm text-center min-h-[20px]"></div>
+      </form>
+     </div>
+    </div><!-- Member Dashboard -->
+    <div id="member-dashboard" class="hidden fade-in">
+     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6"><!-- Left Column: Member Info -->
+      <div class="lg:col-span-1 space-y-6"><!-- Member Profile Card -->
+       <div class="card-elegant p-6">
+        <div class="flex items-center gap-3 mb-4">
+         <div class="text-3xl">
+          👤
+         </div>
+         <h2 class="text-xl font-bold text-red-700">ข้อมูลสมาชิก</h2>
+        </div>
+        <div class="space-y-4">
+         <div><label class="block text-sm font-semibold text-gray-700 mb-2">รหัสประจำตัว</label> <input type="text" id="member-id-display" class="input-elegant w-full bg-gray-50" readonly>
+         </div>
+         <div><label class="block text-sm font-semibold text-gray-700 mb-2">จำนวนอ้าย</label>
+          <div class="flex items-center gap-2"><input type="text" id="member-ai-display" class="input-elegant w-full bg-gray-50" readonly> <span class="text-2xl">🪙</span>
+          </div>
+          <p class="text-xs text-gray-500 mt-1">* แก้ไขได้เฉพาะมาสเท่านั้น</p>
+         </div>
+        </div>
+       </div><!-- Summary Card -->
+       <div class="card-elegant p-6">
+        <div class="flex items-center gap-3 mb-4">
+         <div class="text-3xl">
+          📊
+         </div>
+         <h2 id="summary-title" class="text-xl font-bold text-red-700">สรุปทรัพย์วาสนา</h2>
+        </div>
+        <div id="member-summary" class="space-y-2 text-sm">
+         <div class="flex justify-between"><span class="text-gray-600">อ้ายปัจจุบัน:</span> <span id="summary-current" class="font-bold text-red-700">0 อ้าย</span>
+         </div>
+         <div class="flex justify-between"><span class="text-gray-600">รางวัลรออนุมัติ:</span> <span id="summary-pending" class="font-bold text-orange-600">0 อ้าย</span>
+         </div>
+         <div class="flex justify-between"><span class="text-gray-600">รางวัลอนุมัติแล้ว:</span> <span id="summary-approved" class="font-bold text-green-600">0 อ้าย</span>
+         </div>
+         <p class="text-xs text-gray-500 mt-3 pt-3 border-t">* ต้องรอมาสอนุมัติจึงจะได้รับอ้ายเข้าบัญชี</p>
+        </div>
+       </div>
+      </div><!-- Right Column: Activities -->
+      <div class="lg:col-span-2 space-y-6"><!-- Activity Tabs -->
+       <div class="card-elegant p-6">
+        <div class="flex gap-2 mb-6 flex-wrap"><button id="activity-tab-gacha" class="tab-button tab-active flex-1 py-3 rounded-xl font-semibold whitespace-nowrap"> 🎁 กล่องลับ </button> <button id="activity-tab-wheel" class="tab-button flex-1 py-3 rounded-xl font-semibold bg-gray-100 text-gray-700 whitespace-nowrap"> 🎡 วงล้อ </button> <button id="activity-tab-fate" class="tab-button flex-1 py-3 rounded-xl font-semibold bg-gray-100 text-gray-700 whitespace-nowrap"> 🔮 ปริศนา </button>
+        </div><!-- Gacha Activity (Mystery Box) -->
+        <div id="gacha-activity">
+         <h3 id="gacha-title" class="text-2xl font-bold text-red-700 mb-4">กล่องลับประทานพร</h3>
+         <p class="text-gray-600 mb-6">เลือกระดับกล่องเพื่อสุ่มรับของรางวัล</p><!-- Tier Selection -->
+         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+          <div class="tier-card tier-active rounded-xl p-4" data-tier="1">
+           <div class="text-center">
+            <div class="text-3xl mb-2">
+             🎁
+            </div>
+            <h4 class="font-bold text-red-700 mb-1">ขั้นที่ 1</h4>
+            <p class="text-sm text-gray-600 mb-2">ระดับเล็ก</p>
+            <p class="text-lg font-bold text-red-600">50 อ้าย</p>
+           </div>
+          </div>
+          <div class="tier-card rounded-xl p-4" data-tier="2">
+           <div class="text-center">
+            <div class="text-3xl mb-2">
+             🎀
+            </div>
+            <h4 class="font-bold text-red-700 mb-1">ขั้นที่ 2</h4>
+            <p class="text-sm text-gray-600 mb-2">ระดับกลาง</p>
+            <p class="text-lg font-bold text-red-600">200 อ้าย</p>
+           </div>
+          </div>
+          <div class="tier-card rounded-xl p-4" data-tier="3">
+           <div class="text-center">
+            <div class="text-3xl mb-2">
+             💎
+            </div>
+            <h4 class="font-bold text-red-700 mb-1">ขั้นที่ 3</h4>
+            <p class="text-sm text-gray-600 mb-2">ระดับสูง</p>
+            <p class="text-lg font-bold text-red-600">500 อ้าย</p>
+           </div>
+          </div>
+         </div><!-- Rewards List -->
+         <div class="bg-red-50 rounded-xl p-4 mb-6">
+          <h4 class="font-bold text-red-700 mb-3">รายการรางวัล (ขั้นที่ <span id="current-tier-display">1</span>)</h4>
+          <ul id="rewards-list" class="space-y-1 text-sm text-gray-700">
+           <li>• เศษหยกมงคล 70 อ้าย</li>
+           <li>• เหรียญฟู่ขนาดเล็ก 30 อ้าย</li>
+           <li>• ตราโชคจิ๋ว 40 อ้าย</li>
+           <li>• ผงทองเสริมดวง 200 อ้าย</li>
+           <li>• ด้ายแดงนำโชค 100 อ้าย</li>
+          </ul>
+         </div><!-- Mystery Box Display -->
+         <div class="mystery-box mb-6">
+          <div id="box-container" class="box-container">
+           <div class="box-front">
+            <div class="text-center text-white">
+             <div class="text-6xl mb-2">
+              🎁
+             </div>
+             <p class="font-bold text-xl">กล่องลับ</p>
+            </div>
+           </div>
+           <div class="box-back">
+            <div class="text-center text-white">
+             <div id="box-reward-icon" class="text-6xl mb-2">
+              ✨
+             </div>
+             <p id="box-reward-text" class="font-bold text-sm px-2"></p>
+            </div>
+           </div>
+          </div>
+         </div><button id="gacha-play-btn" class="btn-primary w-full py-4 rounded-xl text-white font-bold text-lg"> 🎁 เปิดกล่องลับ (50 อ้าย) </button>
+         <div id="gacha-result" class="text-center mt-4 font-semibold min-h-[24px]"></div>
+        </div><!-- Wheel Activity -->
+        <div id="wheel-activity" class="hidden">
+         <h3 id="wheel-title" class="text-2xl font-bold text-red-700 mb-4">วงล้อมหาโชค</h3>
+         <p class="text-gray-600 mb-6">หมุนวงล้อเพื่อรับรางวัลพิเศษจากมาส</p>
+         <div id="wheel-no-rewards" class="hidden">
+          <div class="bg-gray-100 rounded-xl p-8 text-center">
+           <div class="text-6xl mb-4">
+            🎡
+           </div>
+           <p class="text-gray-600 text-lg">มาสยังไม่ได้ตั้งของรางวัล</p>
+           <p class="text-gray-500 text-sm mt-2">กรุณารอมาสตั้งค่าของรางวัลวงล้อ</p>
+          </div>
+         </div>
+         <div id="wheel-has-rewards" class="hidden"><!-- Rewards List -->
+          <div class="bg-red-50 rounded-xl p-4 mb-6">
+           <h4 class="font-bold text-red-700 mb-3">รายการรางวัลวงล้อ</h4>
+           <ul id="wheel-rewards-list" class="space-y-1 text-sm text-gray-700">
+           </ul>
+          </div><!-- Wheel Display -->
+          <div class="wheel-container mb-6">
+           <svg id="wheel-svg" class="wheel" viewbox="0 0 200 200"><circle cx="100" cy="100" r="98" fill="#FEE2E2" stroke="#DC2626" stroke-width="2" />
+           </svg>
+           <div class="text-center mt-2">
+            <div class="text-4xl">
+             👆
+            </div>
+           </div>
+          </div><button id="wheel-play-btn" class="btn-primary w-full py-4 rounded-xl text-white font-bold text-lg"> 🎡 หมุนวงล้อมหาโชค </button>
+          <div id="wheel-result" class="text-center mt-4 font-semibold min-h-[24px]"></div>
+         </div>
+        </div><!-- Fate Activity -->
+        <div id="fate-activity" class="hidden">
+         <h3 id="fate-title" class="text-2xl font-bold text-red-700 mb-4">ปริศนาตัวเลขวาสนา</h3>
+         <p class="text-gray-600 mb-6">ทายตัวเลขหลักหลัง (10-19) ตอบถูกได้ 20 อ้าย (ค่าเล่น 10 อ้าย)</p>
+         <div class="bg-red-50 rounded-xl p-6 mb-6">
+          <div class="text-center mb-4">
+           <div class="text-5xl mb-3">
+            🔮
+           </div>
+           <p class="text-lg font-semibold text-gray-700 mb-3">ตัวเลขลึกลับกำลังรอคุณอยู่...</p>
+           <div id="fate-hint" class="text-6xl font-bold text-red-700 tracking-widest mb-2">
+            1 _
+           </div>
+           <p class="text-sm text-gray-600">ทายหลักหลังได้เพียงครั้งเดียวต่อรอบ</p>
+          </div>
+         </div>
+         <form id="fate-form" class="space-y-4">
+          <div><label for="fate-guess" class="block text-sm font-semibold text-gray-700 mb-2">ทายหลักหลัง (0-9)</label> <input type="number" id="fate-guess" min="0" max="9" class="input-elegant w-full text-center text-2xl font-bold" placeholder="?" required>
+          </div><button type="submit" class="btn-primary w-full py-4 rounded-xl text-white font-bold text-lg"> ✨ ทายเลข (10 อ้าย) </button>
+         </form>
+         <div id="fate-result" class="text-center mt-4 font-semibold min-h-[24px]"></div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div><!-- Master Dashboard -->
+    <div id="master-dashboard" class="hidden fade-in">
+     <div class="card-elegant p-8">
+      <div class="flex items-center gap-3 mb-6">
+       <div class="text-4xl">
+        🧙‍♂️
+       </div>
+       <div>
+        <h2 class="text-2xl font-bold text-red-700">ห้องควบคุมมาส</h2>
+        <p class="text-gray-600">จัดการสมาชิก, ของรางวัล และอนุมัติรางวัล</p>
+       </div>
+      </div><!-- Master Tabs -->
+      <div class="flex gap-2 mb-6 flex-wrap"><button id="master-tab-requests" class="tab-button tab-active flex-1 py-3 rounded-xl font-semibold whitespace-nowrap"> 📝 คำขอสมัคร </button> <button id="master-tab-members" class="tab-button flex-1 py-3 rounded-xl font-semibold bg-gray-100 text-gray-700 whitespace-nowrap"> 👥 สมาชิก </button> <button id="master-tab-wheel" class="tab-button flex-1 py-3 rounded-xl font-semibold bg-gray-100 text-gray-700 whitespace-nowrap"> 🎡 จัดการวงล้อ </button>
+      </div><!-- Pending Requests Tab -->
+      <div id="master-requests-section">
+       <h3 class="font-bold text-orange-700 mb-4 text-xl flex items-center gap-2"><span class="text-2xl">📝</span> คำขอสมัครสมาชิกรอดำเนินการ</h3>
+       <div id="pending-requests-list" class="space-y-3">
+        <p class="text-gray-500 text-center py-8">ไม่มีคำขอรออนุมัติ</p>
+       </div>
+      </div><!-- Members Management Tab -->
+      <div id="master-members-section" class="hidden"><!-- Search Member -->
+       <div class="bg-red-50 rounded-xl p-6 mb-6">
+        <h3 class="font-bold text-red-700 mb-4">🔍 ค้นหาสมาชิก</h3>
+        <form id="search-form" class="flex gap-3"><input type="text" id="search-member-id" class="input-elegant flex-1" placeholder="กรอกรหัสประจำตัวสมาชิก (เช่น 0001)"> <button type="submit" class="btn-primary px-6 py-3 rounded-xl text-white font-bold">ค้นหา</button>
+        </form>
+       </div><!-- Members List -->
+       <div>
+        <h3 class="font-bold text-red-700 mb-4 text-xl">📋 รายชื่อสมาชิกที่อนุมัติแล้ว</h3>
+        <div id="members-list" class="space-y-4 max-h-[600px] overflow-y-auto scroll-elegant pr-2">
+         <p class="text-gray-500 text-center py-8">ยังไม่มีสมาชิก</p>
+        </div>
+       </div>
+      </div><!-- Wheel Management Tab -->
+      <div id="master-wheel-section" class="hidden">
+       <h3 class="font-bold text-red-700 mb-4 text-xl">🎡 จัดการของรางวัลวงล้อ</h3>
+       <div class="bg-blue-50 rounded-xl p-4 mb-6">
+        <p class="text-sm text-blue-800">💡 <strong>คำแนะนำ:</strong> ตั้งของรางวัลวงล้อที่สมาชิกจะได้รับ ใส่ชื่อและจำนวนอ้ายของแต่ละรางวัล</p>
+       </div>
+       <form id="wheel-rewards-form" class="space-y-4 mb-6">
+        <div><label class="block text-sm font-semibold text-gray-700 mb-2">รายการรางวัล (ใส่รางวัลทีละบรรทัด)</label> <textarea id="wheel-rewards-input" rows="8" class="input-elegant w-full font-mono text-sm" placeholder="ตัวอย่าง:
+แก้วหยกบริสุทธิ์ 500
+เหรียญทองมงคล 300
+ผ้าไหมสีทอง 200
+
+รูปแบบ: ชื่อรางวัล จำนวนอ้าย"></textarea>
+         <p class="text-xs text-gray-500 mt-1">* แต่ละบรรทัดคือ 1 รางวัล รูปแบบ: ชื่อรางวัล ตามด้วยช่องว่างและจำนวนอ้าย</p>
+        </div><button type="submit" class="btn-primary w-full py-3 rounded-xl text-white font-bold"> 💾 บันทึกรายการรางวัลวงล้อ </button>
+       </form>
+       <div id="current-wheel-rewards" class="bg-gray-50 rounded-xl p-4">
+        <h4 class="font-bold text-gray-700 mb-3">รายการรางวัลปัจจุบัน:</h4>
+        <div id="current-wheel-rewards-list" class="text-sm text-gray-600">
+         <p class="text-gray-400 italic">ยังไม่มีการตั้งค่ารางวัล</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </main><!-- Search Result Modal -->
+   <div id="search-modal" class="modal-overlay hidden">
+    <div class="modal-content">
+     <div class="p-6">
+      <div class="flex justify-between items-center mb-4">
+       <h3 class="text-xl font-bold text-red-700">ข้อมูลสมาชิก</h3><button id="close-modal" class="text-gray-500 hover:text-gray-700 text-2xl">×</button>
+      </div>
+      <div id="modal-member-content" class="space-y-4"><!-- Content will be populated by JavaScript -->
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+  <script>
+    // ===== Configuration & Element SDK =====
+    const defaultConfig = {
+      site_title: "วังวนโชคลาภเซียนน้อย",
+      welcome_message: "ยินดีต้อนรับสู่วังวนแห่งโชคลาภ",
+      gacha_title: "กล่องลับประทานพร",
+      wheel_title: "วงล้อมหาโชค",
+      fate_title: "ปริศนาตัวเลขวาสนา",
+      summary_title: "สรุปทรัพย์วาสนา",
+      background_color: "#991B1B",
+      primary_color: "#DC2626",
+      text_color: "#374151",
+      font_family: "Sarabun",
+      font_size: 16
+    };
+
+    function applyConfig(config) {
+      const cfg = config || defaultConfig;
+      
+      document.getElementById('site-title').textContent = cfg.site_title || defaultConfig.site_title;
+      document.getElementById('welcome-message').textContent = cfg.welcome_message || defaultConfig.welcome_message;
+      document.getElementById('gacha-title').textContent = cfg.gacha_title || defaultConfig.gacha_title;
+      document.getElementById('wheel-title').textContent = cfg.wheel_title || defaultConfig.wheel_title;
+      document.getElementById('fate-title').textContent = cfg.fate_title || defaultConfig.fate_title;
+      document.getElementById('summary-title').textContent = cfg.summary_title || defaultConfig.summary_title;
+
+      const baseSize = cfg.font_size || defaultConfig.font_size;
+      const fontFamily = cfg.font_family || defaultConfig.font_family;
+      document.body.style.fontFamily = `'${fontFamily}', sans-serif`;
+      document.body.style.fontSize = `${baseSize}px`;
+
+      const h1Elements = document.querySelectorAll('h1');
+      h1Elements.forEach(el => el.style.fontSize = `${baseSize * 1.5}px`);
+      
+      const h2Elements = document.querySelectorAll('h2');
+      h2Elements.forEach(el => el.style.fontSize = `${baseSize * 1.25}px`);
+      
+      const h3Elements = document.querySelectorAll('h3');
+      h3Elements.forEach(el => el.style.fontSize = `${baseSize * 1.1}px`);
+    }
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange: async (config) => {
+          applyConfig(config);
+        },
+        mapToCapabilities: (config) => ({
+          recolorables: [
+            {
+              get: () => config.background_color || defaultConfig.background_color,
+              set: (value) => {
+                window.elementSdk.config.background_color = value;
+                window.elementSdk.setConfig({ background_color: value });
+              }
+            },
+            {
+              get: () => config.primary_color || defaultConfig.primary_color,
+              set: (value) => {
+                window.elementSdk.config.primary_color = value;
+                window.elementSdk.setConfig({ primary_color: value });
+              }
+            },
+            {
+              get: () => config.text_color || defaultConfig.text_color,
+              set: (value) => {
+                window.elementSdk.config.text_color = value;
+                window.elementSdk.setConfig({ text_color: value });
+              }
+            }
+          ],
+          borderables: [],
+          fontEditable: {
+            get: () => config.font_family || defaultConfig.font_family,
+            set: (value) => {
+              window.elementSdk.config.font_family = value;
+              window.elementSdk.setConfig({ font_family: value });
+            }
+          },
+          fontSizeable: {
+            get: () => config.font_size || defaultConfig.font_size,
+            set: (value) => {
+              window.elementSdk.config.font_size = value;
+              window.elementSdk.setConfig({ font_size: value });
+            }
+          }
+        }),
+        mapToEditPanelValues: (config) => new Map([
+          ['site_title', config.site_title || defaultConfig.site_title],
+          ['welcome_message', config.welcome_message || defaultConfig.welcome_message],
+          ['gacha_title', config.gacha_title || defaultConfig.gacha_title],
+          ['wheel_title', config.wheel_title || defaultConfig.wheel_title],
+          ['fate_title', config.fate_title || defaultConfig.fate_title],
+          ['summary_title', config.summary_title || defaultConfig.summary_title]
+        ])
+      });
+    }
+
+    // ===== Data SDK & State =====
+    let allRecords = [];
+    let currentUser = null;
+    let currentTier = 1;
+    let currentFateNumber = null;
+    let masterWheelRewards = [];
+    let deleteConfirmTimers = {};
+    const MASTER_SECRET = "mjmingzhou2025";
+
+    const GACHA_REWARDS = {
+      1: [
+        { name: "เศษหยกมงคล", amount: 70, chance: 25 },
+        { name: "เหรียญฟู่ขนาดเล็ก", amount: 30, chance: 20 },
+        { name: "ตราโชคจิ๋ว", amount: 40, chance: 25 },
+        { name: "ผงทองเสริมดวง", amount: 200, chance: 10 },
+        { name: "ด้ายแดงนำโชค", amount: 100, chance: 20 }
+      ],
+      2: [
+        { name: "หยกวาสนางาม", amount: 200, chance: 25 },
+        { name: "เหรียญมงคลราชสำนัก ไบโอ IG", amount: 0, chance: 20 },
+        { name: "ตราทองแห่งโชค", amount: 300, chance: 20 },
+        { name: "กล่องผงทองชั้นดี", amount: 150, chance: 20 },
+        { name: "พู่หยกเสริมบารมี", amount: 400, chance: 15 }
+      ],
+      3: [
+        { name: "หยกเซียนฟ้าประทาน", amount: 600, chance: 25 },
+        { name: "ตราวาสนาแห่งสวรรค์", amount: 450, chance: 25 },
+        { name: "เหรียญทองจักรพรรดิ สติ๊กเกอร์ไลน์ 50c", amount: 0, chance: 10 },
+        { name: "แก่นหยกศักดิ์สิทธิ์", amount: 400, chance: 25 },
+        { name: "สมบัติลับราชสำนัก", amount: 1000, chance: 15 }
+      ]
+    };
+
+    const TIER_COSTS = { 1: 50, 2: 200, 3: 500 };
+    const FATE_COST = 10;
+    const FATE_REWARD = 20;
+
+    const dataHandler = {
+      onDataChanged(data) {
+        allRecords = data || [];
+        
+        const masterConfig = allRecords.find(r => r.record_type === 'master_config');
+        if (masterConfig && masterConfig.wheel_reward_list) {
+          try {
+            masterWheelRewards = JSON.parse(masterConfig.wheel_reward_list);
+          } catch (e) {
+            masterWheelRewards = [];
+          }
+        }
+        
+        updateUI();
+      }
+    };
+
+    async function initApp() {
+      if (window.dataSdk) {
+        const result = await window.dataSdk.init(dataHandler);
+        if (!result.isOk) {
+          showToast('ไม่สามารถเชื่อมต่อกับ Canva Sheet ได้', 'error');
+        }
+      }
+      
+      checkAutoLogin();
+      applyConfig(window.elementSdk ? window.elementSdk.config : defaultConfig);
+    }
+
+    // ===== Helper Functions =====
+    function generateMemberId() {
+      const members = getMemberRecords().filter(m => m.status === 'approved');
+      let counter = 1;
+      let memberId = String(counter).padStart(4, '0');
+      
+      while (members.some(m => m.member_id === memberId)) {
+        counter++;
+        memberId = String(counter).padStart(4, '0');
+      }
+      
+      return memberId;
+    }
+
+    function showToast(message, type = 'info') {
+      const toast = document.createElement('div');
+      toast.className = `toast card-elegant p-4 shadow-lg ${
+        type === 'error' ? 'border-l-4 border-red-600' : 
+        type === 'success' ? 'border-l-4 border-green-600' : 
+        'border-l-4 border-blue-600'
+      }`;
+      toast.innerHTML = `
+        <div class="flex items-center gap-3">
+          <span class="text-2xl">${type === 'error' ? '❌' : type === 'success' ? '✅' : 'ℹ️'}</span>
+          <p class="text-sm font-semibold">${message}</p>
+        </div>
+      `;
+      document.body.appendChild(toast);
+      
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => toast.remove(), 300);
+      }, 3000);
+    }
+
+    function showMessage(elementId, message, type = 'info') {
+      const el = document.getElementById(elementId);
+      if (el) {
+        el.textContent = message;
+        el.className = `text-sm text-center min-h-[20px] ${
+          type === 'error' ? 'text-red-600' : 
+          type === 'success' ? 'text-green-600' : 
+          'text-gray-600'
+        }`;
+      }
+    }
+
+    function getMemberRecords() {
+      return allRecords.filter(r => r.record_type === 'member');
+    }
+
+    function getRewardRecords(memberId) {
+      return allRecords.filter(r => r.record_type === 'reward' && r.related_member_id === memberId);
+    }
+
+    function checkAutoLogin() {
+      const savedUser = localStorage.getItem('currentUser');
+      if (savedUser) {
+        currentUser = JSON.parse(savedUser);
+        
+        if (!currentUser.isMaster) {
+          const member = getMemberRecords().find(m => 
+            m.username === currentUser.username && m.status === 'approved'
+          );
+          
+          if (member) {
+            showDashboard();
+            return;
+          }
+        } else {
+          showDashboard();
+          return;
+        }
+        
+        clearLoginState();
+      }
+    }
+
+    function saveLoginState() {
+      if (currentUser) {
+        localStorage.setItem('currentUser', JSON.stringify(currentUser));
+      }
+    }
+
+    function clearLoginState() {
+      localStorage.removeItem('currentUser');
+      currentUser = null;
+    }
+
+    // ===== Wheel Drawing =====
+    function drawWheel(rewards) {
+      if (!rewards || rewards.length === 0) return;
+      
+      const svg = document.getElementById('wheel-svg');
+      const total = rewards.length;
+      
+      const colors = ['#FCA5A5', '#FDE047', '#A78BFA', '#86EFAC', '#93C5FD', '#FCD34D', '#FB7185', '#A3E635', '#6EE7B7', '#60A5FA'];
+      
+      let cumulativeAngle = 0;
+      let paths = '';
+      
+      rewards.forEach((reward, index) => {
+        const angle = 360 / total;
+        const startAngle = cumulativeAngle;
+        const endAngle = cumulativeAngle + angle;
+        
+        const startRad = (startAngle - 90) * Math.PI / 180;
+        const endRad = (endAngle - 90) * Math.PI / 180;
+        
+        const x1 = 100 + 90 * Math.cos(startRad);
+        const y1 = 100 + 90 * Math.sin(startRad);
+        const x2 = 100 + 90 * Math.cos(endRad);
+        const y2 = 100 + 90 * Math.sin(endRad);
+        
+        const largeArcFlag = angle > 180 ? 1 : 0;
+        const color = colors[index % colors.length];
+        
+        paths += `
+          <path d="M 100 100 L ${x1} ${y1} A 90 90 0 ${largeArcFlag} 1 ${x2} ${y2} Z" 
+                fill="${color}" 
+                stroke="white" 
+                stroke-width="2"/>
+        `;
+        
+        const textAngle = (startAngle + endAngle) / 2;
+        const textRad = (textAngle - 90) * Math.PI / 180;
+        const textX = 100 + 60 * Math.cos(textRad);
+        const textY = 100 + 60 * Math.sin(textRad);
+        
+        paths += `
+          <text x="${textX}" y="${textY}" 
+                text-anchor="middle" 
+                dominant-baseline="middle"
+                font-size="8" 
+                font-weight="bold"
+                fill="#991B1B"
+                transform="rotate(${textAngle}, ${textX}, ${textY})">
+            ${reward.amount}
+          </text>
+        `;
+        
+        cumulativeAngle += angle;
+      });
+      
+      svg.innerHTML = `
+        <circle cx="100" cy="100" r="98" fill="#FEE2E2" stroke="#DC2626" stroke-width="2"/>
+        ${paths}
+        <circle cx="100" cy="100" r="15" fill="#DC2626" stroke="white" stroke-width="2"/>
+      `;
+    }
+
+    // ===== UI Functions =====
+    function showScreen(screenId) {
+      ['login-screen', 'member-dashboard', 'master-dashboard'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+      document.getElementById(screenId).classList.remove('hidden');
+    }
+
+    function showDashboard() {
+      const userBadge = document.getElementById('user-badge');
+      const logoutBtn = document.getElementById('logout-btn');
+      
+      if (currentUser) {
+        userBadge.classList.remove('hidden');
+        logoutBtn.classList.remove('hidden');
+        userBadge.querySelector('span').textContent = 
+          currentUser.isMaster ? `🧙‍♂️ มาส: ${currentUser.name}` : `👤 ${currentUser.name}`;
+        
+        showScreen(currentUser.isMaster ? 'master-dashboard' : 'member-dashboard');
+        updateUI();
+      }
+    }
+
+    function updateUI() {
+      if (!currentUser) return;
+
+      if (currentUser.isMaster) {
+        updateMasterDashboard();
+      } else {
+        updateMemberDashboard();
+      }
+    }
+
+    function updateMemberDashboard() {
+      const member = getMemberRecords().find(m => 
+        m.username === currentUser.username && m.status === 'approved'
+      );
+      
+      if (!member) return;
+
+      document.getElementById('member-id-display').value = member.member_id;
+      document.getElementById('member-ai-display').value = `${member.ai_balance} อ้าย`;
+
+      const rewards = getRewardRecords(member.member_id);
+      const pending = rewards.filter(r => !r.approved).reduce((sum, r) => sum + (r.reward_amount || 0), 0);
+      const approved = rewards.filter(r => r.approved).reduce((sum, r) => sum + (r.reward_amount || 0), 0);
+
+      document.getElementById('summary-current').textContent = `${member.ai_balance} อ้าย`;
+      document.getElementById('summary-pending').textContent = `${pending} อ้าย`;
+      document.getElementById('summary-approved').textContent = `${approved} อ้าย`;
+
+      if (masterWheelRewards.length > 0) {
+        document.getElementById('wheel-no-rewards').classList.add('hidden');
+        document.getElementById('wheel-has-rewards').classList.remove('hidden');
+        
+        const wheelRewardsList = document.getElementById('wheel-rewards-list');
+        wheelRewardsList.innerHTML = masterWheelRewards.map(r => 
+          `<li>• ${r.name}${r.amount > 0 ? ` ${r.amount} อ้าย` : ''}</li>`
+        ).join('');
+        
+        drawWheel(masterWheelRewards);
+      } else {
+        document.getElementById('wheel-no-rewards').classList.remove('hidden');
+        document.getElementById('wheel-has-rewards').classList.add('hidden');
+      }
+    }
+
+    function updateMasterDashboard() {
+      const pendingRequests = getMemberRecords().filter(m => m.status === 'pending');
+      const pendingList = document.getElementById('pending-requests-list');
+      
+      if (pendingRequests.length > 0) {
+        pendingList.innerHTML = pendingRequests.map(request => `
+          <div class="bg-orange-50 rounded-xl p-4 border-2 border-orange-300">
+            <div class="flex justify-between items-center mb-3">
+              <div>
+                <h4 class="font-bold text-gray-800">${request.display_name}</h4>
+                <p class="text-sm text-gray-600">ยื่นคำขอเมื่อ: ${new Date(request.created_at).toLocaleDateString('th-TH')}</p>
+              </div>
+            </div>
+            
+            <div class="grid grid-cols-2 gap-3 mb-3">
+              <div>
+                <label class="block text-xs font-semibold text-gray-700 mb-1">ตั้งชื่อผู้ใช้</label>
+                <input type="text" id="approve-username-${request.__backendId}" 
+                       class="input-elegant w-full text-sm" placeholder="ชื่อผู้ใช้">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-gray-700 mb-1">ตั้งรหัสผ่าน</label>
+                <input type="text" id="approve-password-${request.__backendId}" 
+                       class="input-elegant w-full text-sm" placeholder="รหัสผ่าน">
+              </div>
+            </div>
+            
+            <div class="mb-3">
+              <label class="block text-xs font-semibold text-gray-700 mb-1">จำนวนอ้ายเริ่มต้น</label>
+              <input type="number" id="approve-ai-${request.__backendId}" 
+                     value="0" min="0"
+                     class="input-elegant w-full text-sm">
+            </div>
+            
+            <div class="grid grid-cols-2 gap-2">
+              <button id="approve-btn-${request.__backendId}" 
+                      onclick="approveRequest('${request.__backendId}')" 
+                      class="btn-primary py-2 rounded-xl text-white font-bold text-sm">
+                ✅ อนุมัติ
+              </button>
+              <button onclick="rejectRequest('${request.__backendId}')" 
+                      class="btn-danger py-2 rounded-xl font-bold text-sm">
+                ❌ ปฏิเสธ
+              </button>
+            </div>
+          </div>
+        `).join('');
+      } else {
+        pendingList.innerHTML = '<p class="text-gray-500 text-center py-8">ไม่มีคำขอรออนุมัติ</p>';
+      }
+
+      const membersList = document.getElementById('members-list');
+      const members = getMemberRecords().filter(m => m.status === 'approved');
+
+      if (members.length === 0) {
+        membersList.innerHTML = '<p class="text-gray-500 text-center py-8">ยังไม่มีสมาชิกที่อนุมัติแล้ว</p>';
+      } else {
+        membersList.innerHTML = members.map(member => {
+          const rewards = getRewardRecords(member.member_id);
+          const pending = rewards.filter(r => !r.approved);
+          const pendingAmount = pending.reduce((sum, r) => sum + (r.reward_amount || 0), 0);
+
+          return `
+            <div class="bg-red-50 rounded-xl p-6">
+              <div class="flex justify-between items-start mb-4">
+                <div>
+                  <h4 class="font-bold text-red-700 text-lg">${member.display_name}</h4>
+                  <p class="text-sm text-gray-600">รหัส: ${member.member_id}</p>
+                  <p class="text-xs text-gray-500">ผู้ใช้: ${member.username}</p>
+                </div>
+                <div class="text-right">
+                  <p class="text-sm text-gray-600">จำนวนอ้าย</p>
+                  <p class="text-2xl font-bold text-red-700">${member.ai_balance} 🪙</p>
+                </div>
+              </div>
+              
+              <div class="grid grid-cols-2 gap-3 mb-4">
+                <div>
+                  <label class="block text-sm font-semibold text-gray-700 mb-2">แก้ไขจำนวนอ้าย</label>
+                  <input type="number" id="ai-${member.member_id}" value="${member.ai_balance}" 
+                         class="input-elegant w-full" min="0">
+                </div>
+                <div class="flex items-end">
+                  <button onclick="updateMemberAi('${member.member_id}')" 
+                          class="btn-primary w-full py-2 rounded-xl text-white font-bold">
+                    บันทึก
+                  </button>
+                </div>
+              </div>
+
+              ${pending.length > 0 ? `
+                <div class="bg-white rounded-lg p-4 mb-3">
+                  <p class="font-semibold text-orange-600 mb-2">รางวัลรออนุมัติ (${pendingAmount} อ้าย)</p>
+                  <div class="space-y-1 text-sm">
+                    ${pending.map(r => `
+                      <div class="flex justify-between">
+                        <span>${r.reward_name}</span>
+                        <span class="font-semibold">${r.reward_amount} อ้าย</span>
+                      </div>
+                    `).join('')}
+                  </div>
+                </div>
+                <button onclick="approveRewards('${member.member_id}')" 
+                        class="btn-primary w-full py-3 rounded-xl text-white font-bold mb-2">
+                  ✅ อนุมัติรางวัลทั้งหมด
+                </button>
+              ` : '<p class="text-sm text-gray-500 text-center py-2 mb-2">ไม่มีรางวัลรออนุมัติ</p>'}
+              
+              <button id="delete-btn-${member.member_id}" onclick="deleteMember('${member.member_id}')" 
+                      class="btn-danger w-full py-3 rounded-xl font-bold">
+                🗑️ ลบสมาชิก
+              </button>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const currentWheelRewardsList = document.getElementById('current-wheel-rewards-list');
+      if (masterWheelRewards.length > 0) {
+        currentWheelRewardsList.innerHTML = masterWheelRewards.map((r, i) => 
+          `<div class="flex justify-between py-1 border-b border-gray-200">
+            <span>${i + 1}. ${r.name}</span>
+            <span class="font-semibold">${r.amount} อ้าย</span>
+          </div>`
+        ).join('');
+      } else {
+        currentWheelRewardsList.innerHTML = '<p class="text-gray-400 italic">ยังไม่มีการตั้งค่ารางวัล</p>';
+      }
+    }
+
+    function updateTierDisplay() {
+      document.querySelectorAll('.tier-card').forEach(card => {
+        card.classList.remove('tier-active');
+      });
+      document.querySelector(`[data-tier="${currentTier}"]`).classList.add('tier-active');
+      
+      document.getElementById('current-tier-display').textContent = currentTier;
+      
+      const rewardsList = document.getElementById('rewards-list');
+      rewardsList.innerHTML = GACHA_REWARDS[currentTier].map(r => 
+        `<li>• ${r.name}${r.amount > 0 ? ` ${r.amount} อ้าย` : ''}</li>`
+      ).join('');
+
+      const cost = TIER_COSTS[currentTier];
+      document.getElementById('gacha-play-btn').innerHTML = `🎁 เปิดกล่องลับ (${cost} อ้าย)`;
+    }
+
+    function generateFateNumber() {
+      currentFateNumber = Math.floor(Math.random() * 10) + 10;
+      updateFateHint();
+    }
+
+    function updateFateHint() {
+      if (!currentFateNumber) return;
+      
+      const numStr = currentFateNumber.toString();
+      const hint = `${numStr[0]} _`;
+      
+      const hintEl = document.getElementById('fate-hint');
+      if (hintEl) {
+        hintEl.textContent = hint;
+      }
+    }
+
+    function showMemberModal(memberId) {
+      const member = getMemberRecords().find(m => 
+        m.member_id === memberId && m.status === 'approved'
+      );
+
+      if (!member) {
+        showToast('ไม่พบสมาชิก', 'error');
+        return;
+      }
+
+      const rewards = getRewardRecords(member.member_id);
+      const pending = rewards.filter(r => !r.approved);
+      const pendingAmount = pending.reduce((sum, r) => sum + (r.reward_amount || 0), 0);
+
+      const modalContent = document.getElementById('modal-member-content');
+      modalContent.innerHTML = `
+        <div class="bg-red-50 rounded-xl p-4 mb-4">
+          <div class="flex justify-between items-start">
+            <div>
+              <h4 class="font-bold text-red-700 text-lg">${member.display_name}</h4>
+              <p class="text-sm text-gray-600">รหัส: ${member.member_id}</p>
+              <p class="text-xs text-gray-500">ผู้ใช้: ${member.username}</p>
+            </div>
+            <div class="text-right">
+              <p class="text-sm text-gray-600">จำนวนอ้าย</p>
+              <p class="text-2xl font-bold text-red-700">${member.ai_balance} 🪙</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 mb-4">
+          <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-2">แก้ไขจำนวนอ้าย</label>
+            <input type="number" id="modal-ai-${member.member_id}" value="${member.ai_balance}" 
+                   class="input-elegant w-full" min="0">
+          </div>
+          <div class="flex items-end">
+            <button onclick="updateMemberAiFromModal('${member.member_id}')" 
+                    class="btn-primary w-full py-2 rounded-xl text-white font-bold">
+              บันทึก
+            </button>
+          </div>
+        </div>
+
+        ${pending.length > 0 ? `
+          <div class="bg-white rounded-lg p-4 mb-3 border-2 border-orange-300">
+            <p class="font-semibold text-orange-600 mb-2">รางวัลรออนุมัติ (${pendingAmount} อ้าย)</p>
+            <div class="space-y-1 text-sm">
+              ${pending.map(r => `
+                <div class="flex justify-between">
+                  <span>${r.reward_name}</span>
+                  <span class="font-semibold">${r.reward_amount} อ้าย</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+          <button onclick="approveRewardsFromModal('${member.member_id}')" 
+                  class="btn-primary w-full py-3 rounded-xl text-white font-bold mb-2">
+            ✅ อนุมัติรางวัลทั้งหมด
+          </button>
+        ` : '<p class="text-sm text-gray-500 text-center py-4 bg-gray-50 rounded-xl mb-2">ไม่มีรางวัลรออนุมัติ</p>'}
+        
+        <button id="modal-delete-btn-${member.member_id}" onclick="deleteMemberFromModal('${member.member_id}')" 
+                class="btn-danger w-full py-3 rounded-xl font-bold">
+          🗑️ ลบสมาชิก
+        </button>
+      `;
+
+      document.getElementById('search-modal').classList.remove('hidden');
+    }
+
+    // ===== Event Handlers =====
+    document.getElementById('tab-member').addEventListener('click', () => {
+      document.getElementById('tab-member').classList.add('tab-active');
+      document.getElementById('tab-master').classList.remove('tab-active');
+      document.getElementById('tab-master').classList.add('bg-gray-100', 'text-gray-700');
+      document.getElementById('member-forms').classList.remove('hidden');
+      document.getElementById('master-login-form').classList.add('hidden');
+    });
+
+    document.getElementById('tab-master').addEventListener('click', () => {
+      document.getElementById('tab-master').classList.add('tab-active');
+      document.getElementById('tab-member').classList.remove('tab-active');
+      document.getElementById('tab-member').classList.add('bg-gray-100', 'text-gray-700');
+      document.getElementById('master-login-form').classList.remove('hidden');
+      document.getElementById('member-forms').classList.add('hidden');
+    });
+
+    document.getElementById('show-register-btn').addEventListener('click', () => {
+      document.getElementById('member-login-form').classList.add('hidden');
+      document.getElementById('show-register-btn').parentElement.classList.add('hidden');
+      document.getElementById('member-register-form').classList.remove('hidden');
+    });
+
+    document.getElementById('back-to-login-btn').addEventListener('click', () => {
+      document.getElementById('member-register-form').classList.add('hidden');
+      document.getElementById('member-login-form').classList.remove('hidden');
+      document.getElementById('show-register-btn').parentElement.classList.remove('hidden');
+    });
+
+    document.getElementById('member-login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const username = document.getElementById('member-login-name').value.trim();
+      const password = document.getElementById('member-login-password').value.trim();
+      
+      if (!username || !password) {
+        showMessage('member-login-msg', 'กรุณากรอกข้อมูลให้ครบ', 'error');
+        return;
+      }
+
+      const member = getMemberRecords().find(m => 
+        m.username === username && 
+        m.password === password && 
+        m.status === 'approved'
+      );
+
+      if (!member) {
+        showMessage('member-login-msg', 'ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง หรือยังไม่ได้รับการอนุมัติ', 'error');
+        return;
+      }
+
+      const memberRecord = allRecords.find(r => r.__backendId === member.__backendId);
+      if (memberRecord) {
+        memberRecord.last_login_at = new Date().toISOString();
+        await window.dataSdk.update(memberRecord);
+      }
+
+      currentUser = {
+        name: member.display_name,
+        username: member.username,
+        memberId: member.member_id,
+        isMaster: false
+      };
+
+      saveLoginState();
+      showDashboard();
+    });
+
+    document.getElementById('member-register-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name = document.getElementById('register-name').value.trim();
+      
+      if (!name) {
+        showMessage('member-register-msg', 'กรุณากรอกชื่อ', 'error');
+        return;
+      }
+
+      if (allRecords.length >= 999) {
+        showMessage('member-register-msg', 'ระบบเต็ม ไม่สามารถสมัครได้', 'error');
+        return;
+      }
+
+      const existingRequest = getMemberRecords().find(m => 
+        m.display_name === name && m.status === 'pending'
+      );
+
+      if (existingRequest) {
+        showMessage('member-register-msg', 'คุณได้ส่งคำขอไปแล้ว รอมาสอนุมัติ', 'error');
+        return;
+      }
+
+      const newRequest = {
+        record_type: 'member',
+        display_name: name,
+        member_id: '',
+        username: '',
+        password: '',
+        ai_balance: 0,
+        is_master: false,
+        status: 'pending',
+        created_at: new Date().toISOString(),
+        updated_at: new Date().toISOString(),
+        last_login_at: '',
+        game_type: '',
+        game_round_id: '',
+        tier: 0,
+        guess_number: 0,
+        correct_answer: 0,
+        is_correct: false,
+        reward_name: '',
+        reward_amount: 0,
+        approved: false,
+        related_member_id: '',
+        wheel_reward_list: ''
+      };
+
+      const result = await window.dataSdk.create(newRequest);
+      if (!result.isOk) {
+        showMessage('member-register-msg', 'ไม่สามารถส่งคำขอได้', 'error');
+        return;
+      }
+
+      showMessage('member-register-msg', 'ส่งคำขอสำเร็จ! รอมาสอนุมัติ', 'success');
+      document.getElementById('register-name').value = '';
+      
+      setTimeout(() => {
+        document.getElementById('back-to-login-btn').click();
+      }, 2000);
+    });
+
+    document.getElementById('master-login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name = document.getElementById('master-name').value.trim();
+      const password = document.getElementById('master-password').value.trim();
+      const secret = document.getElementById('master-secret').value.trim();
+
+      if (!name || !password || !secret) {
+        showMessage('master-login-msg', 'กรุณากรอกข้อมูลให้ครบ', 'error');
+        return;
+      }
+
+      if (secret !== MASTER_SECRET) {
+        showMessage('master-login-msg', 'รหัสลับไม่ถูกต้อง', 'error');
+        return;
+      }
+
+      currentUser = {
+        name: name,
+        username: 'MASTER',
+        memberId: 'MASTER',
+        isMaster: true
+      };
+
+      saveLoginState();
+      showDashboard();
+    });
+
+    document.getElementById('logout-btn').addEventListener('click', () => {
+      clearLoginState();
+      showScreen('login-screen');
+      document.getElementById('user-badge').classList.add('hidden');
+      document.getElementById('logout-btn').classList.add('hidden');
+    });
+
+    document.getElementById('activity-tab-gacha').addEventListener('click', () => {
+      document.getElementById('activity-tab-gacha').classList.add('tab-active');
+      document.getElementById('activity-tab-wheel').classList.remove('tab-active');
+      document.getElementById('activity-tab-fate').classList.remove('tab-active');
+      document.getElementById('activity-tab-wheel').classList.add('bg-gray-100', 'text-gray-700');
+      document.getElementById('activity-tab-fate').classList.add('bg-gray-100', 'text-gray-700');
+      document.getElementById('gacha-activity').classList.remove('hidden');
+      document.getElementById('wheel-activity').classList.add('hidden');
+      document.getElementById('fate-activity').classList.add('hidden');
+    });
+
+    document.getElementById('activity-tab-wheel').addEventListener('click', () => {
+      document.getElementById('activity-tab-wheel').classList.add('tab-active');
+      document.getElementById('activity-tab-gacha').classList.remove('tab-active');
+      document.getElementById('activity-tab-fate').classList.remove('tab-active');
+      document.getElementById('activity-tab-gacha').classList.add('bg-gray-100', 'text-gray-700');
+      document.getElementById('activity-tab-fate').classList.add('bg-gray-100', 'text-gray-700');
+      document.getElementById('wheel-activity').classList.remove('hidden');
+      document.getElementById('gacha-activity').classList.add('hidden');
+      document.getElementById('fate-activity').classList.add('hidden');
+    });
+
+    document.getElementById('activity-tab-fate').addEventListener('click', () => {
+      document.getElementById('activity-tab-fate').classList.add('tab-active');
+      document.getElementById('activity-tab-gacha').classList.remove('tab-active');
+      document.getElementById('activity-tab-wheel').classList.remove('tab-active');
+      document.getElementById('activity-tab-gacha').classList.add('bg-gray-100', 'text-gray-700');
+      document.getElementById('activity-tab-wheel').classList.add('bg-gray-100', 'text-gray-700');
+      document.getElementById('fate-activity').classList.remove('hidden');
+      document.getElementById('gacha-activity').classList.add('hidden');
+      document.getElementById('wheel-activity').classList.add('hidden');
+    });
+
+    document.getElementById('master-tab-requests').addEventListener('click', () => {
+      document.getElementById('master-tab-requests').classList.add('tab-active');
+      document.getElementById('master-tab-members').classList.remove('tab-active');
+      document.getElementById('master-tab-wheel').classList.remove('tab-active');
+      document.getElementById('master-tab-members').classList.add('bg-gray-100', 'text-gray-700');
+      document.getElementById('master-tab-wheel').classList.add('bg-gray-100', 'text-gray-700');
+      document.getElementById('master-requests-section').classList.remove('hidden');
+      document.getElementById('master-members-section').classList.add('hidden');
+      document.getElementById('master-wheel-section').classList.add('hidden');
+    });
+
+    document.getElementById('master-tab-members').addEventListener('click', () => {
+      document.getElementById('master-tab-members').classList.add('tab-active');
+      document.getElementById('master-tab-requests').classList.remove('tab-active');
+      document.getElementById('master-tab-wheel').classList.remove('tab-active');
+      document.getElementById('master-tab-requests').classList.add('bg-gray-100', 'text-gray-700');
+      document.getElementById('master-tab-wheel').classList.add('bg-gray-100', 'text-gray-700');
+      document.getElementById('master-members-section').classList.remove('hidden');
+      document.getElementById('master-requests-section').classList.add('hidden');
+      document.getElementById('master-wheel-section').classList.add('hidden');
+    });
+
+    document.getElementById('master-tab-wheel').addEventListener('click', () => {
+      document.getElementById('master-tab-wheel').classList.add('tab-active');
+      document.getElementById('master-tab-requests').classList.remove('tab-active');
+      document.getElementById('master-tab-members').classList.remove('tab-active');
+      document.getElementById('master-tab-requests').classList.add('bg-gray-100', 'text-gray-700');
+      document.getElementById('master-tab-members').classList.add('bg-gray-100', 'text-gray-700');
+      document.getElementById('master-wheel-section').classList.remove('hidden');
+      document.getElementById('master-requests-section').classList.add('hidden');
+      document.getElementById('master-members-section').classList.add('hidden');
+    });
+
+    document.querySelectorAll('.tier-card').forEach(card => {
+      card.addEventListener('click', () => {
+        currentTier = parseInt(card.dataset.tier);
+        updateTierDisplay();
+      });
+    });
+
+    document.getElementById('gacha-play-btn').addEventListener('click', async () => {
+      if (!currentUser || currentUser.isMaster) return;
+
+      const member = getMemberRecords().find(m => 
+        m.username === currentUser.username && m.status === 'approved'
+      );
+      
+      if (!member) return;
+
+      const cost = TIER_COSTS[currentTier];
+      if (member.ai_balance < cost) {
+        showToast(`อ้ายไม่เพียงพอ! ต้องการ ${cost} อ้าย แต่คุณมี ${member.ai_balance} อ้าย`, 'error');
+        return;
+      }
+
+      if (allRecords.length >= 999) {
+        showToast('ระบบเต็ม ไม่สามารถบันทึกผลได้', 'error');
+        return;
+      }
+
+      const btn = document.getElementById('gacha-play-btn');
+      btn.disabled = true;
+      btn.innerHTML = '<div class="loading-spinner mx-auto"></div>';
+
+      const memberRecord = allRecords.find(r => r.__backendId === member.__backendId);
+      if (memberRecord) {
+        memberRecord.ai_balance -= cost;
+        memberRecord.updated_at = new Date().toISOString();
+        await window.dataSdk.update(memberRecord);
+      }
+
+      const rewards = GACHA_REWARDS[currentTier];
+      const totalChance = rewards.reduce((sum, r) => sum + r.chance, 0);
+      const roll = Math.random() * totalChance;
+      
+      let cumulativeChance = 0;
+      let reward = rewards[0];
+      
+      for (let i = 0; i < rewards.length; i++) {
+        cumulativeChance += rewards[i].chance;
+        if (roll < cumulativeChance) {
+          reward = rewards[i];
+          break;
+        }
+      }
+
+      const boxContainer = document.getElementById('box-container');
+      const boxRewardIcon = document.getElementById('box-reward-icon');
+      const boxRewardText = document.getElementById('box-reward-text');
+      
+      boxContainer.classList.add('open', 'bounce');
+      boxRewardIcon.textContent = reward.amount > 100 ? '💎' : reward.amount > 50 ? '🎀' : '🎁';
+      boxRewardText.textContent = reward.name;
+
+      setTimeout(async () => {
+        const rewardRecord = {
+          record_type: 'reward',
+          display_name: member.display_name,
+          member_id: '',
+          username: '',
+          password: '',
+          ai_balance: 0,
+          is_master: false,
+          status: '',
+          created_at: new Date().toISOString(),
+          updated_at: new Date().toISOString(),
+          last_login_at: '',
+          game_type: 'gacha',
+          game_round_id: 'G' + Date.now(),
+          tier: currentTier,
+          guess_number: 0,
+          correct_answer: 0,
+          is_correct: true,
+          reward_name: reward.name,
+          reward_amount: reward.amount,
+          approved: false,
+          related_member_id: member.member_id,
+          wheel_reward_list: ''
+        };
+
+        await window.dataSdk.create(rewardRecord);
+
+        showMessage('gacha-result', 
+          reward.amount > 0 
+            ? `🎉 คุณได้รับ "${reward.name}" (${reward.amount} อ้าย) รอมาสอนุมัติ` 
+            : `😊 คุณได้รับ "${reward.name}"`, 
+          reward.amount > 0 ? 'success' : 'info'
+        );
+
+        btn.disabled = false;
+        updateTierDisplay();
+        
+        setTimeout(() => {
+          boxContainer.classList.remove('open', 'bounce');
+        }, 2000);
+      }, 1000);
+    });
+
+    document.getElementById('wheel-play-btn').addEventListener('click', async () => {
+      if (!currentUser || currentUser.isMaster) return;
+      if (masterWheelRewards.length === 0) return;
+
+      const member = getMemberRecords().find(m => 
+        m.username === currentUser.username && m.status === 'approved'
+      );
+      
+      if (!member) return;
+
+      if (allRecords.length >= 999) {
+        showToast('ระบบเต็ม ไม่สามารถบันทึกผลได้', 'error');
+        return;
+      }
+
+      const btn = document.getElementById('wheel-play-btn');
+      btn.disabled = true;
+      btn.innerHTML = '<div class="loading-spinner mx-auto"></div>';
+
+      const rewardIndex = Math.floor(Math.random() * masterWheelRewards.length);
+      const reward = masterWheelRewards[rewardIndex];
+
+      const wheelSvg = document.getElementById('wheel-svg');
+      const segmentAngle = 360 / masterWheelRewards.length;
+      const targetAngle = (rewardIndex * segmentAngle) + (segmentAngle / 2);
+      const spinRotations = 5;
+      const finalAngle = (spinRotations * 360) + (360 - targetAngle);
+      
+      wheelSvg.style.setProperty('--spin-degrees', `${finalAngle}deg`);
+      wheelSvg.style.animation = 'spin-wheel 3s cubic-bezier(0.25, 0.1, 0.25, 1) forwards';
+
+      setTimeout(async () => {
+        const rewardRecord = {
+          record_type: 'reward',
+          display_name: member.display_name,
+          member_id: '',
+          username: '',
+          password: '',
+          ai_balance: 0,
+          is_master: false,
+          status: '',
+          created_at: new Date().toISOString(),
+          updated_at: new Date().toISOString(),
+          last_login_at: '',
+          game_type: 'wheel',
+          game_round_id: 'W' + Date.now(),
+          tier: 0,
+          guess_number: 0,
+          correct_answer: 0,
+          is_correct: true,
+          reward_name: reward.name,
+          reward_amount: reward.amount,
+          approved: false,
+          related_member_id: member.member_id,
+          wheel_reward_list: ''
+        };
+
+        await window.dataSdk.create(rewardRecord);
+
+        showMessage('wheel-result', 
+          reward.amount > 0 
+            ? `🎉 คุณได้รับ "${reward.name}" (${reward.amount} อ้าย) รอมาสอนุมัติ` 
+            : `😊 คุณได้รับ "${reward.name}"`, 
+          reward.amount > 0 ? 'success' : 'info'
+        );
+
+        btn.disabled = false;
+        btn.innerHTML = '🎡 หมุนวงล้อมหาโชค';
+        
+        wheelSvg.style.animation = 'none';
+        setTimeout(() => {
+          wheelSvg.style.transform = `rotate(${finalAngle % 360}deg)`;
+        }, 50);
+      }, 3000);
+    });
+
+    document.getElementById('fate-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!currentUser || currentUser.isMaster) return;
+
+      const member = getMemberRecords().find(m => 
+        m.username === currentUser.username && m.status === 'approved'
+      );
+      
+      if (!member) return;
+
+      if (member.ai_balance < FATE_COST) {
+        showToast(`อ้ายไม่เพียงพอ! ต้องการ ${FATE_COST} อ้าย แต่คุณมี ${member.ai_balance} อ้าย`, 'error');
+        return;
+      }
+
+      if (!currentFateNumber) generateFateNumber();
+
+      const guess = parseInt(document.getElementById('fate-guess').value);
+      const correctLastDigit = currentFateNumber % 10;
+      const isCorrect = guess === correctLastDigit;
+
+      const memberRecord = allRecords.find(r => r.__backendId === member.__backendId);
+      if (memberRecord) {
+        memberRecord.ai_balance -= FATE_COST;
+        memberRecord.updated_at = new Date().toISOString();
+        await window.dataSdk.update(memberRecord);
+      }
+
+      if (allRecords.length < 999) {
+        const rewardRecord = {
+          record_type: 'reward',
+          display_name: member.display_name,
+          member_id: '',
+          username: '',
+          password: '',
+          ai_balance: 0,
+          is_master: false,
+          status: '',
+          created_at: new Date().toISOString(),
+          updated_at: new Date().toISOString(),
+          last_login_at: '',
+          game_type: 'fate',
+          game_round_id: 'F' + Date.now(),
+          tier: 0,
+          guess_number: guess,
+          correct_answer: currentFateNumber,
+          is_correct: isCorrect,
+          reward_name: isCorrect ? 'ปริศนาตัวเลขวาสนา' : '',
+          reward_amount: isCorrect ? FATE_REWARD : 0,
+          approved: false,
+          related_member_id: member.member_id,
+          wheel_reward_list: ''
+        };
+
+        await window.dataSdk.create(rewardRecord);
+      }
+
+      showMessage('fate-result',
+        isCorrect 
+          ? `🎊 ถูกต้อง! เลขคือ ${currentFateNumber} คุณได้ ${FATE_REWARD} อ้าย (รอมาสอนุมัติ)`
+          : `❌ ผิด! เลขที่ถูกคือ ${currentFateNumber} ระบบสุ่มเลขใหม่แล้ว`,
+        isCorrect ? 'success' : 'error'
+      );
+
+      generateFateNumber();
+      document.getElementById('fate-guess').value = '';
+    });
+
+    document.getElementById('search-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const memberId = document.getElementById('search-member-id').value.trim();
+      
+      if (!memberId) {
+        showToast('กรุณากรอกรหัสประจำตัวสมาชิก', 'error');
+        return;
+      }
+
+      const member = getMemberRecords().find(m => 
+        m.member_id === memberId && m.status === 'approved'
+      );
+
+      if (member) {
+        showMemberModal(memberId);
+      } else {
+        showToast('ไม่พบสมาชิก', 'error');
+      }
+    });
+
+    document.getElementById('close-modal').addEventListener('click', () => {
+      document.getElementById('search-modal').classList.add('hidden');
+    });
+
+    document.getElementById('search-modal').addEventListener('click', (e) => {
+      if (e.target === e.currentTarget) {
+        document.getElementById('search-modal').classList.add('hidden');
+      }
+    });
+
+    document.getElementById('wheel-rewards-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const input = document.getElementById('wheel-rewards-input').value.trim();
+      if (!input) {
+        showToast('กรุณากรอกรายการรางวัล', 'error');
+        return;
+      }
+
+      const lines = input.split('\n').filter(line => line.trim());
+      const newRewards = [];
+      
+      for (const line of lines) {
+        const parts = line.trim().split(/\s+/);
+        if (parts.length >= 2) {
+          const amount = parseInt(parts[parts.length - 1]);
+          const name = parts.slice(0, -1).join(' ');
+          
+          if (!isNaN(amount) && name) {
+            newRewards.push({ name, amount });
+          }
+        }
+      }
+
+      if (newRewards.length === 0) {
+        showToast('ไม่มีรายการรางวัลที่ถูกต้อง', 'error');
+        return;
+      }
+
+      let masterConfig = allRecords.find(r => r.record_type === 'master_config');
+      
+      if (masterConfig) {
+        masterConfig.wheel_reward_list = JSON.stringify(newRewards);
+        masterConfig.updated_at = new Date().toISOString();
+        await window.dataSdk.update(masterConfig);
+      } else {
+        if (allRecords.length >= 999) {
+          showToast('ระบบเต็ม ไม่สามารถบันทึกได้', 'error');
+          return;
+        }
+        
+        const newConfig = {
+          record_type: 'master_config',
+          display_name: '',
+          member_id: '',
+          username: '',
+          password: '',
+          ai_balance: 0,
+          is_master: false,
+          status: '',
+          created_at: new Date().toISOString(),
+          updated_at: new Date().toISOString(),
+          last_login_at: '',
+          game_type: '',
+          game_round_id: '',
+          tier: 0,
+          guess_number: 0,
+          correct_answer: 0,
+          is_correct: false,
+          reward_name: '',
+          reward_amount: 0,
+          approved: false,
+          related_member_id: '',
+          wheel_reward_list: JSON.stringify(newRewards)
+        };
+        
+        await window.dataSdk.create(newConfig);
+      }
+
+      showToast('บันทึกรายการรางวัลวงล้อสำเร็จ', 'success');
+    });
+
+    window.approveRequest = async function(backendId) {
+      const request = allRecords.find(r => r.__backendId === backendId);
+      if (!request) return;
+
+      const username = document.getElementById(`approve-username-${backendId}`).value.trim();
+      const password = document.getElementById(`approve-password-${backendId}`).value.trim();
+      const aiBalance = parseInt(document.getElementById(`approve-ai-${backendId}`).value) || 0;
+
+      if (!username || !password) {
+        showToast('กรุณากรอกชื่อผู้ใช้และรหัสผ่าน', 'error');
+        return;
+      }
+
+      const existingMember = getMemberRecords().find(m => 
+        m.username === username && m.status === 'approved'
+      );
+
+      if (existingMember) {
+        showToast('ชื่อผู้ใช้นี้มีอยู่แล้ว', 'error');
+        return;
+      }
+
+      const btn = document.getElementById(`approve-btn-${backendId}`);
+      btn.disabled = true;
+      btn.innerHTML = '<div class="loading-spinner mx-auto"></div>';
+
+      const memberId = generateMemberId();
+      
+      request.member_id = memberId;
+      request.username = username;
+      request.password = password;
+      request.ai_balance = aiBalance;
+      request.status = 'approved';
+      request.updated_at = new Date().toISOString();
+
+      await window.dataSdk.update(request);
+      showToast(`อนุมัติสมาชิก ${request.display_name} สำเร็จ (รหัส: ${memberId})`, 'success');
+    };
+
+    window.rejectRequest = async function(backendId) {
+      const request = allRecords.find(r => r.__backendId === backendId);
+      if (!request) return;
+
+      await window.dataSdk.delete(request);
+      showToast(`ปฏิเสธคำขอของ ${request.display_name}`, 'info');
+    };
+
+    window.updateMemberAi = async function(memberId) {
+      const newAi = parseInt(document.getElementById(`ai-${memberId}`).value);
+      const member = getMemberRecords().find(m => 
+        m.member_id === memberId && m.status === 'approved'
+      );
+      
+      if (!member) return;
+
+      const memberRecord = allRecords.find(r => r.__backendId === member.__backendId);
+      if (memberRecord) {
+        memberRecord.ai_balance = newAi;
+        memberRecord.updated_at = new Date().toISOString();
+        await window.dataSdk.update(memberRecord);
+        showToast('อัพเดทจำนวนอ้ายสำเร็จ', 'success');
+      }
+    };
+
+    window.updateMemberAiFromModal = async function(memberId) {
+      const newAi = parseInt(document.getElementById(`modal-ai-${memberId}`).value);
+      const member = getMemberRecords().find(m => 
+        m.member_id === memberId && m.status === 'approved'
+      );
+      
+      if (!member) return;
+
+      const memberRecord = allRecords.find(r => r.__backendId === member.__backendId);
+      if (memberRecord) {
+        memberRecord.ai_balance = newAi;
+        memberRecord.updated_at = new Date().toISOString();
+        await window.dataSdk.update(memberRecord);
+        showToast('อัพเดทจำนวนอ้ายสำเร็จ', 'success');
+        document.getElementById('search-modal').classList.add('hidden');
+      }
+    };
+
+    window.approveRewards = async function(memberId) {
+      const member = getMemberRecords().find(m => 
+        m.member_id === memberId && m.status === 'approved'
+      );
+      
+      if (!member) return;
+
+      const pending = getRewardRecords(memberId).filter(r => !r.approved);
+      const totalAmount = pending.reduce((sum, r) => sum + (r.reward_amount || 0), 0);
+
+      for (const reward of pending) {
+        const rewardRecord = allRecords.find(r => r.__backendId === reward.__backendId);
+        if (rewardRecord) {
+          rewardRecord.approved = true;
+          rewardRecord.updated_at = new Date().toISOString();
+          await window.dataSdk.update(rewardRecord);
+        }
+      }
+
+      const memberRecord = allRecords.find(r => r.__backendId === member.__backendId);
+      if (memberRecord) {
+        memberRecord.ai_balance += totalAmount;
+        memberRecord.updated_at = new Date().toISOString();
+        await window.dataSdk.update(memberRecord);
+      }
+
+      showToast(`อนุมัติรางวัล ${totalAmount} อ้ายสำเร็จ`, 'success');
+    };
+
+    window.approveRewardsFromModal = async function(memberId) {
+      await approveRewards(memberId);
+      document.getElementById('search-modal').classList.add('hidden');
+    };
+
+    window.deleteMember = async function(memberId) {
+      const btnId = `delete-btn-${memberId}`;
+      const btn = document.getElementById(btnId);
+      
+      if (!btn) return;
+
+      if (deleteConfirmTimers[memberId]) {
+        clearTimeout(deleteConfirmTimers[memberId]);
+        delete deleteConfirmTimers[memberId];
+
+        const member = getMemberRecords().find(m => 
+          m.member_id === memberId && m.status === 'approved'
+        );
+        
+        if (!member) return;
+
+        const memberRecord = allRecords.find(r => r.__backendId === member.__backendId);
+        if (memberRecord) {
+          await window.dataSdk.delete(memberRecord);
+        }
+
+        const rewards = getRewardRecords(memberId);
+        for (const reward of rewards) {
+          const rewardRecord = allRecords.find(r => r.__backendId === reward.__backendId);
+          if (rewardRecord) {
+            await window.dataSdk.delete(rewardRecord);
+          }
+        }
+
+        showToast(`ลบสมาชิก ${member.display_name} สำเร็จ`, 'success');
+      } else {
+        btn.textContent = '⚠️ คลิกอีกครั้งเพื่อยืนยันการลบ';
+        btn.classList.remove('btn-danger');
+        btn.classList.add('btn-danger-confirm');
+
+        deleteConfirmTimers[memberId] = setTimeout(() => {
+          btn.textContent = '🗑️ ลบสมาชิก';
+          btn.classList.remove('btn-danger-confirm');
+          btn.classList.add('btn-danger');
+          delete deleteConfirmTimers[memberId];
+        }, 3000);
+      }
+    };
+
+    window.deleteMemberFromModal = async function(memberId) {
+      const btnId = `modal-delete-btn-${memberId}`;
+      const btn = document.getElementById(btnId);
+      
+      if (!btn) return;
+
+      if (deleteConfirmTimers[`modal-${memberId}`]) {
+        clearTimeout(deleteConfirmTimers[`modal-${memberId}`]);
+        delete deleteConfirmTimers[`modal-${memberId}`];
+
+        const member = getMemberRecords().find(m => 
+          m.member_id === memberId && m.status === 'approved'
+        );
+        
+        if (!member) return;
+
+        const memberRecord = allRecords.find(r => r.__backendId === member.__backendId);
+        if (memberRecord) {
+          await window.dataSdk.delete(memberRecord);
+        }
+
+        const rewards = getRewardRecords(memberId);
+        for (const reward of rewards) {
+          const rewardRecord = allRecords.find(r => r.__backendId === reward.__backendId);
+          if (rewardRecord) {
+            await window.dataSdk.delete(rewardRecord);
+          }
+        }
+
+        showToast(`ลบสมาชิก ${member.display_name} สำเร็จ`, 'success');
+        document.getElementById('search-modal').classList.add('hidden');
+      } else {
+        btn.textContent = '⚠️ คลิกอีกครั้งเพื่อยืนยันการลบ';
+        btn.classList.remove('btn-danger');
+        btn.classList.add('btn-danger-confirm');
+
+        deleteConfirmTimers[`modal-${memberId}`] = setTimeout(() => {
+          btn.textContent = '🗑️ ลบสมาชิก';
+          btn.classList.remove('btn-danger-confirm');
+          btn.classList.add('btn-danger');
+          delete deleteConfirmTimers[`modal-${memberId}`];
+        }, 3000);
+      }
+    };
+
+    initApp();
+    updateTierDisplay();
+    generateFateNumber();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9b4874f5d1427337',t:'MTc2NjgzNDcyMi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
